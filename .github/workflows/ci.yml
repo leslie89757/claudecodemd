@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Validate Markdown
+      run: |
+        # Install markdownlint
+        npm install -g markdownlint-cli
+        
+        # Check all markdown files
+        markdownlint '**/*.md' --ignore node_modules
+    
+    - name: Check Links
+      uses: gaurav-nelson/github-action-markdown-link-check@v1
+      with:
+        use-quiet-mode: 'yes'
+        use-verbose-mode: 'no'
+        check-modified-files-only: 'no'
+    
+    - name: Spell Check
+      uses: streetsidesoftware/cspell-action@v2
+      with:
+        files: |
+          **/*.md
+        strict: false
+
+  release:
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Create Release
+      if: contains(github.event.head_commit.message, '[release]')
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: v${{ github.run_number }}
+        release_name: Release v${{ github.run_number }}
+        body: |
+          ## 🚀 Claude Code Ultimate Prompt Template
+          
+          ### What's New
+          - Enhanced prompt templates
+          - Improved documentation
+          - Bug fixes and improvements
+          
+          ### 📖 Documentation
+          See [README](https://github.com/leslie89757/claudecodemd#readme) for usage instructions.
+        draft: false
+        prerelease: false

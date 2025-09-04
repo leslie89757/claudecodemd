@@ -1,0 +1,47 @@
+{
+  "name": "claude-code-ultimate-prompt",
+  "version": "1.0.0",
+  "description": "🚀 The Ultimate Prompt Template to Unlock 200% of Claude Code's Potential",
+  "main": "CLAUDE.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leslie89757/claudecodemd.git"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai",
+    "prompt-engineering",
+    "prompt-template",
+    "ai-assistant",
+    "coding-assistant",
+    "developer-tools",
+    "productivity",
+    "best-practices"
+  ],
+  "author": {
+    "name": "Leslie",
+    "email": "leslie89757@126.com",
+    "url": "https://github.com/leslie89757"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/leslie89757/claudecodemd/issues"
+  },
+  "homepage": "https://github.com/leslie89757/claudecodemd#readme",
+  "files": [
+    "CLAUDE.md",
+    "examples/**/*",
+    "README.md",
+    "README_EN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "echo \"Documentation project - no tests required\"",
+    "validate": "node scripts/validate.js",
+    "format": "prettier --write \"**/*.md\""
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}
